@@ -202,19 +202,23 @@ h2 {
 
 /* Pantalla de resultados */
 #results-screen .container {
-    justify-content: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    max-height: 100dvh;
+    padding-bottom: 40px;
 }
 .result-summary {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
     max-width: 500px;
-    margin: 30px 0;
+    width: 100%;
+    margin: 15px 0;
 }
 .result-item {
     display: flex;
     justify-content: space-between;
-    padding: 15px;
+    padding: 12px 15px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -226,15 +230,15 @@ h2 {
 .result-item span:last-child {
     font-weight: bold;
     color: #00ffff;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 .judges-comment {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: #ffff00;
     text-align: center;
-    margin: 20px 0;
+    margin: 10px 0;
     font-style: italic;
-    min-height: 40px;
+    min-height: 30px;
 }
 .status-qualified {
     color: #00ff00;
@@ -243,23 +247,61 @@ h2 {
     color: #ff4444;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     h1 {
         font-size: 1.8rem;
+        margin-bottom: 4px;
     }
     h2 {
         font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+    .result-summary {
+        gap: 8px;
+        margin: 10px 0;
+    }
+    .result-item {
+        padding: 8px 12px;
+    }
+    .result-item span:last-child {
+        font-size: 1rem;
+    }
+    .judges-comment {
+        font-size: 0.95rem;
+        margin: 8px 0;
+        min-height: 25px;
+    }
+    .btn-start {
+        padding: 12px 24px;
+        font-size: 1rem;
+        margin-top: 10px;
     }
     .scenario-btn, .leader-btn {
         padding: 8px 14px;
         font-size: 0.85rem;
     }
-    .btn-start {
-        padding: 12px 24px;
-        font-size: 1rem;
-        margin-top: 12px;
-    }
     .controls-info {
         padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1rem;
+    }
+    .scenario-btn, .leader-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    .btn-start {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        margin-top: 8px;
+    }
+    .controls-info {
+        padding: 8px;
     }
 }
