@@ -201,11 +201,26 @@ h2 {
 }
 
 /* Pantalla de resultados */
+#results-screen {
+    overflow-y: auto !important;
+    height: 100dvh;
+    display: block;
+    padding-bottom: 90px;
+}
+
 #results-screen .container {
     justify-content: flex-start;
     overflow-y: auto;
     max-height: 100dvh;
-    padding-bottom: 40px;
+    padding-bottom: 90px;
+}
+
+#results-screen #restart-btn {
+    position: sticky;
+    bottom: 12px;
+    z-index: 100;
+    width: 100%;
+    box-shadow: 0 -10px 25px rgba(0,0,0,0.85);
 }
 .result-summary {
     display: flex;
