@@ -14,6 +14,15 @@ body {
     flex-direction: column;
 }
 
+#start-screen, #game-screen, #results-screen {
+    display: none;
+}
+
+#start-screen.active, #game-screen.active, #results-screen.active {
+    display: flex !important;
+    flex-direction: column;
+}
+
 .screen {
     display: none;
     width: 100%;

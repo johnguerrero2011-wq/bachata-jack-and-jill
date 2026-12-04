@@ -46,9 +46,15 @@ function initUI(onStartGame) {
 }
 
 function showScreen(screenId) {
-  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
   const target = document.getElementById(screenId + '-screen');
-  if (target) target.classList.add('active');
+  if (target) {
+    target.classList.add('active');
+    target.style.display = 'flex';
+  }
 }
 
 function getSelectedScenario() {
