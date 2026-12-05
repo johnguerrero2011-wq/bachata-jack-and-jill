@@ -173,12 +173,18 @@ function setupEventListeners() {
 
 function startGame() {
   mainState.scenario = getSelectedScenario() || 'juanito';
-  mainState.leader = getSelectedLeader() || 'airam';
+  
+  if (typeof getSelectedLeaderAndFollowerForGame === 'function') {
+    const pair = getSelectedLeaderAndFollowerForGame();
+    mainState.leader = pair.leader.id;
+    mainState.follower = pair.follower;
+  } else {
+    mainState.leader = 'airam';
+    mainState.follower = FOLLOWERS[0];
+  }
+
   const selectedSong = typeof getSelectedSong === 'function' ? getSelectedSong() : 'BARCELONA.m4a';
   mainState.selectedSongFilename = selectedSong;
-  
-  // Usar el Follower seleccionado en el menú arcade (ui.js) en lugar de aleatorio
-  mainState.follower = (typeof getSelectedFollower === 'function') ? getSelectedFollower() : FOLLOWERS[0];
 
   playSong(selectedSong);
 
@@ -234,7 +240,7 @@ function gameLoop() {
   if (mainState.screen !== 'game') return;
   const now = Date.now();
 
-  if (now - mainState.startTime >= CONFIG.DUR || mainState.isDisqualified) {
+  if (now - mainState.startTime >= CONFIG.DUR) {
     endGame();
     return;
   }

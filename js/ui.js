@@ -1,9 +1,12 @@
 let state = {
   scenario: 'juanito',
   leader: 'airam',
-  follower: 'yaiza',
+  follower: 'bea',
   song: 'BARCELONA.m4a',
-  currentStep: 1
+  currentStep: 1,
+  participantRole: null,
+  participantId: null,
+  parejasUsadas: []
 };
 
 function initUI(onStartGame) {
@@ -19,20 +22,21 @@ function initUI(onStartGame) {
   const step2NextBtn = document.getElementById('step2-next-btn');
   const step3BackBtn = document.getElementById('step3-back-btn');
 
-  leaderCards.forEach(card => {
-    card.addEventListener('click', () => {
-      leaderCards.forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      state.leader = card.dataset.leader || 'airam';
-      updatePreviewDisplay();
-    });
-  });
+  const allCards = document.querySelectorAll('#leader-grid .fighter-card, #follower-grid .fighter-card');
 
-  followerCards.forEach(card => {
+  allCards.forEach(card => {
     card.addEventListener('click', () => {
-      followerCards.forEach(c => c.classList.remove('selected'));
+      allCards.forEach(c => c.classList.remove('selected'));
       card.classList.add('selected');
-      state.follower = card.dataset.follower || 'yaiza';
+      // Leer atributos data-leader / data-follower según la columna
+      if (card.dataset.leader) {
+        state.participantRole = 'leader';
+        state.participantId = card.dataset.leader;
+      } else if (card.dataset.follower) {
+        state.participantRole = 'follower';
+        state.participantId = card.dataset.follower;
+      }
+      updateParticipantSelectionUI();
       updatePreviewDisplay();
     });
   });
@@ -82,36 +86,99 @@ function showArcadeStep(stepNum) {
 }
 
 function updatePreviewDisplay() {
-  const leaderObj = (typeof LEADERS !== 'undefined' ? LEADERS : []).find(l => l.id === state.leader) || LEADERS[0];
-  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || FOLLOWERS[0];
+  const leaderImg = document.getElementById('preview-leader-img');
+  const leaderName = document.getElementById('preview-leader-name');
+  const followerImg = document.getElementById('preview-follower-img');
+  const followerName = document.getElementById('preview-follower-name');
 
-  const lImg = document.getElementById('preview-leader-img');
-  const lName = document.getElementById('preview-leader-name');
-  const fImg = document.getElementById('preview-follower-img');
-  const fName = document.getElementById('preview-follower-name');
+  const leaderObj = LEADERS.find(l => l.id === state.leader) || LEADERS[0];
+  const followerObj = FOLLOWERS.find(f => f.id === state.follower) || FOLLOWERS[0];
 
-  if (lImg) { lImg.src = leaderObj.image; lImg.alt = leaderObj.name; }
-  if (lName) lName.textContent = leaderObj.name;
-  if (fImg) { fImg.src = followerObj.image; fImg.alt = followerObj.name; }
-  if (fName) fName.textContent = followerObj.name;
+  if (leaderImg) { leaderImg.src = leaderObj.image; leaderImg.alt = leaderObj.name; }
+  if (leaderName) leaderName.textContent = leaderObj.name;
+  if (followerImg) { followerImg.src = followerObj.image; followerImg.alt = followerObj.name; }
+  if (followerName) followerName.textContent = followerObj.name;
 }
 
+function updateParticipantSelectionUI() {
+  const isLeader = state.participantRole === 'leader';
+  const participantObj = isLeader 
+    ? (LEADERS.find(l => l.id === state.participantId) || LEADERS[0])
+    : (FOLLOWERS.find(f => f.id === state.participantId) || FOLLOWERS[0]);
+
+  const previewImg = document.getElementById('preview-selected-img');
+  const previewName = document.getElementById('preview-selected-name');
+  const previewRole = document.getElementById('preview-selected-role');
+  const banner = document.getElementById('role-announcement-banner');
+
+  if (previewImg) { previewImg.src = participantObj.image; previewImg.alt = participantObj.name; }
+  if (previewName) previewName.textContent = participantObj.name;
+  if (previewRole) previewRole.textContent = isLeader ? 'LÍDER SELECCIONADO' : 'FOLLOWER SELECCIONADA';
+
+  if (banner) {
+    if (isLeader) {
+      banner.innerHTML = `HAS ELEGIDO COMPETIR COMO LÍDER: <strong>${participantObj.name.toUpperCase()}</strong> — Tu Follower se asignará por sorteo en cada ronda.`;
+    } else {
+      banner.innerHTML = `HAS ELEGIDO COMPETIR COMO FOLLOWER: <strong>${participantObj.name.toUpperCase()}</strong> — Tu Líder se asignará por sorteo en cada ronda.`;
+    }
+  }
+  updateSummaryDisplay();
+}
+
+function initializeTournamentPools() {
+  state.currentRound = 1;
+  state.parejasUsadas = [];
+  state.tournamentHistory = [];
+}
+
+
 function updateSummaryDisplay() {
-  const leaderObj = (typeof LEADERS !== 'undefined' ? LEADERS : []).find(l => l.id === state.leader) || { name: 'Airam' };
-  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || { name: 'Yaiza' };
+  const isLeader = state.participantRole === 'leader';
+  const participantObj = isLeader 
+    ? (LEADERS.find(l => l.id === state.participantId) || LEADERS[0])
+    : (FOLLOWERS.find(f => f.id === state.participantId) || FOLLOWERS[0]);
   const scenarioObj = (typeof SCENARIOS !== 'undefined' ? SCENARIOS : []).find(s => s.id === state.scenario) || { name: 'Sala Juanito' };
 
+  const sumParticipant = document.getElementById('sum-participant');
   const sumPair = document.getElementById('sum-pair');
   const sumScenario = document.getElementById('sum-scenario');
 
-  if (sumPair) sumPair.textContent = `${leaderObj.name} + ${followerObj.name}`;
+  if (sumParticipant) sumParticipant.textContent = `${participantObj.name} (${isLeader ? 'Líder' : 'Follower'})`;
+  if (sumPair) sumPair.textContent = '🎲 Sorteo aleatorio en cada ronda';
   if (sumScenario) sumScenario.textContent = scenarioObj.name;
 }
 
-function getSelectedFollower() {
-  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS[0] : { id: 'bea', name: 'Bea', c: '#00e5ff', image: 'images/Concursante/Followers/Bea.jfif' });
-  return followerObj;
+function getSelectedLeaderAndFollowerForGame() {
+  const isLeader = state.participantRole === 'leader';
+  const participantObj = isLeader 
+    ? (LEADERS.find(l => l.id === state.participantId) || LEADERS[0])
+    : (FOLLOWERS.find(f => f.id === state.participantId) || FOLLOWERS[0]);
+
+  const candidatePool = isLeader ? FOLLOWERS : LEADERS;
+  const availableCandidates = candidatePool.filter(c => !state.parejasUsadas.includes(c.id));
+
+  let assignedPartner;
+  if (availableCandidates.length > 0) {
+    assignedPartner = availableCandidates[Math.floor(Math.random() * availableCandidates.length)];
+  } else {
+    assignedPartner = candidatePool[Math.floor(Math.random() * candidatePool.length)];
+  }
+
+  if (!state.parejasUsadas.includes(assignedPartner.id)) {
+    state.parejasUsadas.push(assignedPartner.id);
+  }
+
+  let leaderObj, followerObj;
+  if (isLeader) {
+    leaderObj = participantObj;
+    followerObj = assignedPartner;
+  } else {
+    leaderObj = assignedPartner;
+    followerObj = participantObj;
+  }
+  return { leader: leaderObj, follower: followerObj };
 }
+
 
 
 
@@ -148,6 +215,7 @@ function updateResultsScreen(stats, follower, leaderId, isDisqualified) {
   const fst = document.getElementById('final-status');
   const jc = document.getElementById('judges-comment');
   const rt2 = document.getElementById('result-title');
+  const restartBtn = document.getElementById('restart-btn');
 
   const leaderObj = LEADERS.find(l => l.id === leaderId) || LEADERS[0];
   const tot = stats.hits + stats.errors;
@@ -159,17 +227,22 @@ function updateResultsScreen(stats, follower, leaderId, isDisqualified) {
   if (fe) fe.textContent = stats.errors;
   if (fc) fc.textContent = stats.maxCombo;
 
-  if (isDisqualified) {
-    if (fst) { fst.textContent = '¡DESCALIFICADO!'; fst.className = 'status-disqualified'; }
-    if (rt2) { rt2.textContent = '¡DESCALIFICADO!'; rt2.style.color = '#ff4444'; }
-    if (jc) jc.textContent = 'Demasiados errores. El DJ Leo no está contento.';
-  } else {
-    if (fst) { fst.textContent = 'CALIFICADO'; fst.className = 'status-qualified'; }
-    if (rt2) { rt2.textContent = '¡Resultados!'; rt2.style.color = '#00ffff'; }
-    if (jc) {
-      jc.textContent = acc >= 90 ? '¡Excelente! Eres un campeón de bachata. DJ Leo te da su aprobación.' :
-                       acc >= 70 ? '¡Buen baile, sigue practicando!' :
-                       '¡Necesitas más práctica! La bachata requiere ritmo y pasión.';
+  // La canción siempre dura entera: nunca hay descalificación anticipada.
+  // Siempre se muestra el veredicto normal basado en la precisión.
+  if (fst) { fst.textContent = 'CALIFICADO'; fst.className = 'status-qualified'; }
+  if (rt2) { rt2.textContent = '¡Resultados!'; rt2.style.color = '#00ffff'; }
+  if (jc) {
+    jc.textContent = acc >= 90 ? '¡Excelente! Eres un campeón de bachata. DJ Leo te da su aprobación.' :
+                         acc >= 70 ? '¡Buen baile, sigue practicando!' :
+                         '¡Necesitas más práctica! La bachata requiere ritmo y pasión.';
+  }
+
+  // Botón según si clasifica o no
+  if (restartBtn) {
+    if (acc >= 70) {
+      restartBtn.textContent = '🎵 SIGUIENTE RONDA';
+    } else {
+      restartBtn.textContent = '🏠 VOLVER AL MENÚ PRINCIPAL';
     }
   }
 }

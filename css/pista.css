@@ -1,5 +1,5 @@
 /* Pantalla de juego con canvas unificado y fondo de escenario real */
-#game-screen { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; justify-content: space-between; background: #050510; position: relative; }
+#game-screen { flex-direction: column; height: 100dvh; overflow: hidden; justify-content: space-between; background: #050510; position: relative; }
 .game-ui { padding: 6px 12px; background: rgba(5, 5, 15, 0.85); border-bottom: 2px solid #ff0066; backdrop-filter: blur(8px); z-index: 10; flex-shrink: 0; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .scenario-name { font-size: 1rem; font-weight: bold; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }

@@ -326,9 +326,7 @@ function processMissNote(n) {
 
 function addErrorPoints(amount) {
   gameState.dq = Math.min(100, gameState.dq + amount);
-  if (gameState.dq >= 100) {
-    gameState.isDisqualified = true;
-    showJudgeFeedback('¡DESCALIFICADO!', '#ff4444');
-  }
+  // La descalificación anticipada se elimina por completo: la canción debe sonar entera
+  // aunque el jugador no acierte ninguna nota. No se establece isDisqualified aquí.
 }
 

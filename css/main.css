@@ -218,16 +218,23 @@ h2 {
     display: flex !important;
     flex-direction: column;
     align-items: center;
-    overflow-y: auto;
+    overflow: hidden;
     height: 100dvh;
     padding: 20px 16px 40px;
 }
 
 #results-screen.active .container {
-    justify-content: flex-start;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
     max-height: 100dvh;
-    padding-bottom: 20px;
 }
 
 #results-screen.active #restart-btn {
@@ -237,14 +244,16 @@ h2 {
     width: 100%;
     max-width: 300px;
     box-shadow: 0 0 25px rgba(255, 0, 100, 0.5);
+    grid-column: 1 / -1;
+    justify-self: center;
 }
 .result-summary {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-width: 500px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     width: 100%;
     margin: 15px 0;
+    box-sizing: border-box;
 }
 .result-item {
     display: flex;
