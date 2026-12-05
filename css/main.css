@@ -336,3 +336,438 @@ h2 {
         padding: 8px;
     }
 }
+
+/* Estilos Arcade para Imágenes de Concursantes y Escenarios */
+.fighter-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 6px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.fighter-card.selected .fighter-img {
+    border-color: #00ffff;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.7);
+}
+
+.fighter-column.follower-col .fighter-card.selected .fighter-img {
+    border-color: #ff0077;
+    box-shadow: 0 0 12px rgba(255, 0, 119, 0.7);
+}
+
+.preview-avatar-img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 50%;
+    border: 2px solid #00ffff;
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+    margin-bottom: 2px;
+}
+
+.follower-col-preview .preview-avatar-img {
+    border-color: #ff0077;
+    box-shadow: 0 0 12px rgba(255, 0, 119, 0.5);
+}
+
+.stage-card img.stage-img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 4px;
+}
+.arcade-step {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.arcade-step.active-step {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.arcade-header {
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.arcade-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 0, 119, 0.2);
+    border: 1px solid #ff0077;
+    color: #ff0077;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 0, 119, 0.4);
+}
+
+.fighter-select-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+    .fighter-select-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fighter-column {
+    background: rgba(10, 10, 20, 0.85);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+.fighter-column.follower-col {
+    border-color: rgba(255, 0, 119, 0.3);
+    box-shadow: 0 0 20px rgba(255, 0, 119, 0.15);
+}
+
+.fighter-column h4 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #00ffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.fighter-column.follower-col h4 {
+    color: #ff0077;
+}
+
+.fighters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.fighter-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.fighter-card:hover {
+    transform: translateY(-2px);
+    border-color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 12px rgba(0, 255, 255, 0.4);
+}
+
+.fighter-column.follower-col .fighter-card:hover {
+    border-color: #ff0077;
+    background: rgba(255, 0, 119, 0.1);
+    box-shadow: 0 0 12px rgba(255, 0, 119, 0.4);
+}
+
+.fighter-card.selected {
+    border-color: #00ffff;
+    background: rgba(0, 229, 255, 0.25);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+}
+
+.fighter-column.follower-col .fighter-card.selected {
+    border-color: #ff0077;
+    background: rgba(255, 0, 119, 0.25);
+    box-shadow: 0 0 18px rgba(255, 0, 119, 0.7);
+}
+
+.fighter-avatar {
+    font-size: 2rem;
+    margin-bottom: 2px;
+}
+
+.fighter-name {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.fighter-details {
+    font-size: 0.65rem;
+    color: #aaa;
+    margin-top: 2px;
+    line-height: 1.1;
+}
+
+.vs-preview-panel {
+    background: linear-gradient(135deg, rgba(20, 10, 30, 0.9), rgba(10, 20, 30, 0.9));
+    border: 2px dashed #ffe600;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 0 0 20px rgba(255, 230, 0, 0.2);
+}
+
+.preview-dancer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preview-avatar {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+.preview-label {
+    font-size: 0.7rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.preview-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #00ffff;
+}
+
+.follower-col-preview .preview-name {
+    color: #ff0077;
+}
+
+.vs-badge {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #ffe600;
+    text-shadow: 0 0 15px rgba(255, 230, 0, 0.8);
+    font-style: italic;
+    padding: 0 10px;
+}
+
+.stage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+    .stage-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stage-card {
+    background: rgba(20, 20, 30, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.stage-card:hover {
+    border-color: #00ffff;
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.stage-card.selected {
+    border-color: #ffe600;
+    background: rgba(255, 230, 0, 0.15);
+    box-shadow: 0 0 25px rgba(255, 230, 0, 0.6);
+}
+
+.stage-icon {
+    font-size: 2.8rem;
+}
+
+.stage-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.stage-desc {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+
+.jukebox-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 700px) {
+    .jukebox-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.song-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.song-arcade-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.song-arcade-btn:hover {
+    border-color: #00ffff;
+    background: rgba(0, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.song-arcade-btn.selected {
+    border-color: #ff0066;
+    background: linear-gradient(90deg, rgba(255, 0, 102, 0.3), rgba(255, 102, 0, 0.3));
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.6);
+    font-weight: bold;
+}
+
+.summary-sidebar {
+    background: rgba(10, 10, 20, 0.9);
+    border: 2px solid #00ffff;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    text-align: left;
+}
+
+.summary-sidebar h4 {
+    color: #ffe600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+}
+
+.summary-row {
+    font-size: 0.85rem;
+    color: #ccc;
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-row span:last-child {
+    color: #00ffff;
+    font-weight: bold;
+}
+
+.arcade-nav-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-arcade-secondary {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-arcade-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.btn-arcade-primary {
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #00ffff, #ff0077);
+    border: none;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.btn-arcade-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+}
+
+.btn-arcade-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+

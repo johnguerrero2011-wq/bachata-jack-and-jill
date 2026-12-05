@@ -13,7 +13,7 @@ const LEADERS = [
   { 
     id: 'airam', 
     name: 'Airam', 
-    emoji: '🕺', 
+    image: 'images/Concursante/Lideres/Airam.jfif', 
     c: '#00e5ff',
     skinTone: '#f5d6c6',
     hairStyle: 'fade',
@@ -25,7 +25,7 @@ const LEADERS = [
   { 
     id: 'jean', 
     name: 'Jean', 
-    emoji: '🕺', 
+    image: 'images/Concursante/Lideres/Jean.jfif', 
     c: '#ff0077',
     skinTone: '#eac0a0',
     hairStyle: 'pompadour',
@@ -35,9 +35,9 @@ const LEADERS = [
     details: 'Tupé elegante y camisa fucsia con botones'
   },
   { 
-    id: 'johnny', 
-    name: 'Johnny', 
-    emoji: '🕺', 
+    id: 'jony', 
+    name: 'Jony', 
+    image: 'images/Concursante/Lideres/Jony.jfif', 
     c: '#ffe600',
     skinTone: '#f8d2bc',
     hairStyle: 'undercut',
@@ -49,7 +49,7 @@ const LEADERS = [
   { 
     id: 'vitor', 
     name: 'Vitor', 
-    emoji: '🕺', 
+    image: 'images/Concursante/Lideres/Vitor.jfif', 
     c: '#ff6600',
     skinTone: '#dfb195',
     hairStyle: 'textured_crop',
@@ -62,21 +62,9 @@ const LEADERS = [
 
 const FOLLOWERS = [
   { 
-    id: 'yaiza', 
-    name: 'Yaiza', 
-    emoji: '💃', 
-    c: '#ff0077',
-    skinTone: '#f5d6c6',
-    hairStyle: 'wavy_long',
-    hairColor: '#2b1406',
-    dressColor: '#ff0077',
-    accentColor: '#ffffff',
-    details: 'Melena larga ondulada y vestido rosa fucsia con pliegues'
-  },
-  { 
     id: 'bea', 
     name: 'Bea', 
-    emoji: '💃', 
+    image: 'images/Concursante/Followers/Bea.jfif', 
     c: '#00e5ff',
     skinTone: '#f2cdbc',
     hairStyle: 'high_ponytail',
@@ -86,9 +74,21 @@ const FOLLOWERS = [
     details: 'Coleta alta dinámica y vestido azul cian con brillo'
   },
   { 
+    id: 'nely', 
+    name: 'Nely', 
+    image: 'images/Concursante/Followers/Nely.jfif', 
+    c: '#ff6600',
+    skinTone: '#ebb99e',
+    hairStyle: 'curls_updo',
+    hairColor: '#1f1208',
+    dressColor: '#ff6600',
+    accentColor: '#ffe600',
+    details: 'Recogido rizado y vestido naranja vibrante con vuelo'
+  },
+  { 
     id: 'noe', 
     name: 'Noe', 
-    emoji: '💃', 
+    image: 'images/Concursante/Followers/Noe.jfif', 
     c: '#ffe600',
     skinTone: '#f5d6c6',
     hairStyle: 'bob_cut',
@@ -98,22 +98,22 @@ const FOLLOWERS = [
     details: 'Media melena elegante y vestido amarillo brillante'
   },
   { 
-    id: 'nelly', 
-    name: 'Nelly', 
-    emoji: '💃', 
-    c: '#ff6600',
-    skinTone: '#ebb99e',
-    hairStyle: 'curls_updo',
-    hairColor: '#1f1208',
-    dressColor: '#ff6600',
-    accentColor: '#ffe600',
-    details: 'Recogido rizado y vestido naranja vibrante con vuelo'
+    id: 'paula', 
+    name: 'Paula', 
+    image: 'images/Concursante/Followers/Paula.jfif', 
+    c: '#ff0077',
+    skinTone: '#f5d6c6',
+    hairStyle: 'wavy_long',
+    hairColor: '#2b1406',
+    dressColor: '#ff0077',
+    accentColor: '#ffffff',
+    details: 'Melena larga ondulada y vestido rosa fucsia con pliegues'
   }
 ];
 
 const SCENARIOS = [
-  { id: 'juanito', name: 'Sala Juanito - Hotel Tenerife' },
-  { id: 'bambu', name: 'Terraza Bambu - Tenerife' }
+  { id: 'juanito', name: 'Juanito + Copas', image: 'images/Escenarios/Juanito+copas.jfif' },
+  { id: 'bambu', name: 'Terraza Bambú', image: 'images/Escenarios/Bambu.jfif' }
 ];
 
 const KM = {

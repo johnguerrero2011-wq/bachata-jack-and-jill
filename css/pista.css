@@ -1,22 +1,22 @@
-/* Pantalla de juego con canvas unificado */
-#game-screen { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; justify-content: space-between; background: #050510; }
-.game-ui { padding: 8px 16px; background: rgba(0, 0, 0, 0.7); border-bottom: 3px solid #ff0066; backdrop-filter: blur(10px); z-index: 10; flex-shrink: 0; }
-.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.scenario-name { font-size: 1.1rem; font-weight: bold; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
-.dj-name { font-size: 1rem; color: #ffff00; font-weight: bold; text-shadow: 0 0 10px rgba(255, 255, 0, 0.5); }
-.stats-bar { display: flex; justify-content: space-around; margin-bottom: 6px; flex-wrap: wrap; }
-.stat { text-align: center; min-width: 80px; }
-.stat label { display: block; font-size: 0.75rem; color: #888; margin-bottom: 2px; }
-.stat .value { font-size: 1.2rem; font-weight: bold; color: #fff; }
+/* Pantalla de juego con canvas unificado y fondo de escenario real */
+#game-screen { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; justify-content: space-between; background: #050510; position: relative; }
+.game-ui { padding: 6px 12px; background: rgba(5, 5, 15, 0.85); border-bottom: 2px solid #ff0066; backdrop-filter: blur(8px); z-index: 10; flex-shrink: 0; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.scenario-name { font-size: 1rem; font-weight: bold; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+.dj-name { font-size: 0.95rem; color: #ffff00; font-weight: bold; text-shadow: 0 0 10px rgba(255, 255, 0, 0.5); }
+.stats-bar { display: flex; justify-content: space-around; margin-bottom: 4px; flex-wrap: wrap; }
+.stat { text-align: center; min-width: 70px; }
+.stat label { display: block; font-size: 0.7rem; color: #aaa; margin-bottom: 1px; }
+.stat .value { font-size: 1.1rem; font-weight: bold; color: #fff; }
 .stat.error-stat .value { color: #ff4444; }
-.disqualification-bar { height: 6px; background: rgba(255, 255, 255, 0.2); border-radius: 3px; margin-bottom: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.3); position: relative; }
+.disqualification-bar { height: 5px; background: rgba(255, 255, 255, 0.2); border-radius: 3px; margin-bottom: 4px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.3); position: relative; }
 .dq-fill { height: 100%; background: linear-gradient(90deg, #ffff00, #ff4444); width: 0%; transition: width 0.2s; border-radius: 3px; box-shadow: 0 0 10px rgba(255, 68, 68, 0.5); }
-.dq-text { position: absolute; top: -20px; right: 10px; font-size: 0.7rem; color: #ff4444; font-weight: bold; letter-spacing: 1px; }
-.judge-feedback { text-align: center; font-size: 1rem; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); min-height: 18px; }
-.game-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; padding: 5px 10px 10px 10px; overflow: hidden; min-height: 0; }
-#game-canvas { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 650px; height: calc(100% - 75px); background: #080816; border: 3px double #00ffff; border-radius: 12px; box-shadow: 0 0 25px rgba(0, 255, 255, 0.3); z-index: 2; }
-.bottom-buttons-bar { width: 100%; max-width: 650px; height: 70px; display: flex; justify-content: space-around; align-items: center; padding: 0 20px; position: relative; z-index: 20; margin-top: -75px; background: transparent; border-radius: 0 0 12px 12px; border: none; flex-shrink: 0; }
-.target-btn { width: 55px; height: 55px; border-radius: 50%; border: 3px solid #fff; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.1s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.dq-text { position: absolute; top: -18px; right: 10px; font-size: 0.65rem; color: #ff4444; font-weight: bold; letter-spacing: 1px; }
+.judge-feedback { text-align: center; font-size: 0.95rem; color: #00ffff; text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); min-height: 16px; }
+.game-container { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; padding: 4px 8px; overflow: hidden; width: 100%; max-width: 800px; margin: 0 auto; box-sizing: border-box; }
+#game-canvas { width: 100%; flex: 1; background: #000; border: 2px solid #00ffff; border-radius: 10px; box-shadow: 0 0 20px rgba(0, 255, 255, 0.25); z-index: 5; display: block; min-height: 320px; }
+.bottom-buttons-bar { width: 100%; height: 65px; display: flex; justify-content: space-around; align-items: center; padding: 0 16px; background: rgba(10, 10, 25, 0.9); border-radius: 10px; border: 2px solid rgba(0, 255, 255, 0.3); z-index: 20; flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 15px rgba(0, 255, 255, 0.2); }
+.target-btn { width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.1s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .target-btn.btn-lane-l { border-color: #00e5ff; color: #00e5ff; box-shadow: 0 0 15px rgba(0,229,255,0.4); }
 .target-btn.btn-lane-u { border-color: #ff0077; color: #ff0077; box-shadow: 0 0 15px rgba(255,0,119,0.4); }
 .target-btn.btn-lane-d { border-color: #ffe600; color: #ffe600; box-shadow: 0 0 15px rgba(255,230,0,0.4); }

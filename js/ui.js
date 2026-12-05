@@ -1,49 +1,119 @@
 let state = {
   scenario: 'juanito',
   leader: 'airam',
-  song: 'BARCELONA.m4a'
+  follower: 'yaiza',
+  song: 'BARCELONA.m4a',
+  currentStep: 1
 };
 
 function initUI(onStartGame) {
-  const scenarioBtns = document.querySelectorAll('.scenario-btn');
-  const leaderBtns = document.querySelectorAll('.leader-btn');
-  const songBtns = document.querySelectorAll('.song-btn');
+  const leaderCards = document.querySelectorAll('#leader-grid .fighter-card');
+  const followerCards = document.querySelectorAll('#follower-grid .fighter-card');
+  const stageCards = document.querySelectorAll('.stage-card');
+  const songBtns = document.querySelectorAll('.song-arcade-btn');
   const startBtn = document.getElementById('start-btn');
   const restartBtn = document.getElementById('restart-btn');
 
-  scenarioBtns.forEach(b => b.addEventListener('click', () => {
-    scenarioBtns.forEach(x => x.classList.remove('selected'));
-    b.classList.add('selected');
-    state.scenario = b.dataset.scenario || 'juanito';
-  }));
+  const step1NextBtn = document.getElementById('step1-next-btn');
+  const step2BackBtn = document.getElementById('step2-back-btn');
+  const step2NextBtn = document.getElementById('step2-next-btn');
+  const step3BackBtn = document.getElementById('step3-back-btn');
 
-  leaderBtns.forEach(b => b.addEventListener('click', () => {
-    leaderBtns.forEach(x => x.classList.remove('selected'));
-    b.classList.add('selected');
-    state.leader = b.dataset.leader || 'airam';
-  }));
+  leaderCards.forEach(card => {
+    card.addEventListener('click', () => {
+      leaderCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.leader = card.dataset.leader || 'airam';
+      updatePreviewDisplay();
+    });
+  });
 
-  songBtns.forEach(b => b.addEventListener('click', () => {
-    songBtns.forEach(x => x.classList.remove('selected'));
-    b.classList.add('selected');
-    state.song = b.dataset.song || 'BARCELONA.m4a';
-  }));
+  followerCards.forEach(card => {
+    card.addEventListener('click', () => {
+      followerCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.follower = card.dataset.follower || 'yaiza';
+      updatePreviewDisplay();
+    });
+  });
+
+  stageCards.forEach(card => {
+    card.addEventListener('click', () => {
+      stageCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.scenario = card.dataset.scenario || 'juanito';
+    });
+  });
+
+  songBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      songBtns.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.song = btn.dataset.song || 'BARCELONA.m4a';
+    });
+  });
+
+  if (step1NextBtn) step1NextBtn.addEventListener('click', () => showArcadeStep(2));
+  if (step2BackBtn) step2BackBtn.addEventListener('click', () => showArcadeStep(1));
+  if (step2NextBtn) step2NextBtn.addEventListener('click', () => { updateSummaryDisplay(); showArcadeStep(3); });
+  if (step3BackBtn) step3BackBtn.addEventListener('click', () => showArcadeStep(2));
 
   if (startBtn) {
     startBtn.addEventListener('click', onStartGame);
-    startBtn.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      onStartGame();
-    }, { passive: false });
+    startBtn.addEventListener('touchstart', (e) => { e.preventDefault(); onStartGame(); }, { passive: false });
   }
 
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
-      stopSong();
+      if (typeof stopSong === 'function') stopSong();
+      showArcadeStep(1);
       showScreen('start');
     });
   }
+
+  updatePreviewDisplay();
 }
+
+function showArcadeStep(stepNum) {
+  state.currentStep = stepNum;
+  document.querySelectorAll('.arcade-step').forEach(step => step.classList.remove('active-step'));
+  const targetStep = document.getElementById(`arcade-step-${stepNum}`);
+  if (targetStep) targetStep.classList.add('active-step');
+}
+
+function updatePreviewDisplay() {
+  const leaderObj = (typeof LEADERS !== 'undefined' ? LEADERS : []).find(l => l.id === state.leader) || LEADERS[0];
+  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || FOLLOWERS[0];
+
+  const lImg = document.getElementById('preview-leader-img');
+  const lName = document.getElementById('preview-leader-name');
+  const fImg = document.getElementById('preview-follower-img');
+  const fName = document.getElementById('preview-follower-name');
+
+  if (lImg) { lImg.src = leaderObj.image; lImg.alt = leaderObj.name; }
+  if (lName) lName.textContent = leaderObj.name;
+  if (fImg) { fImg.src = followerObj.image; fImg.alt = followerObj.name; }
+  if (fName) fName.textContent = followerObj.name;
+}
+
+function updateSummaryDisplay() {
+  const leaderObj = (typeof LEADERS !== 'undefined' ? LEADERS : []).find(l => l.id === state.leader) || { name: 'Airam' };
+  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || { name: 'Yaiza' };
+  const scenarioObj = (typeof SCENARIOS !== 'undefined' ? SCENARIOS : []).find(s => s.id === state.scenario) || { name: 'Sala Juanito' };
+
+  const sumPair = document.getElementById('sum-pair');
+  const sumScenario = document.getElementById('sum-scenario');
+
+  if (sumPair) sumPair.textContent = `${leaderObj.name} + ${followerObj.name}`;
+  if (sumScenario) sumScenario.textContent = scenarioObj.name;
+}
+
+function getSelectedFollower() {
+  const followerObj = (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS : []).find(f => f.id === state.follower) || (typeof FOLLOWERS !== 'undefined' ? FOLLOWERS[0] : { id: 'bea', name: 'Bea', c: '#00e5ff', image: 'images/Concursante/Followers/Bea.jfif' });
+  return followerObj;
+}
+
+
 
 function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => {

@@ -13,42 +13,170 @@
             <h1>🎵 BACHATA JACK & JILL 🎵</h1>
             <h2>Campeonato de Tenerife</h2>
             <p class="dj-info">🎧 Con DJ Leo en la cabina</p>
-            <div class="scenario-select">
-                <h3>Selecciona el escenario:</h3>
-                <div class="scenario-options">
-                    <button class="scenario-btn selected" data-scenario="juanito">🏨 Sala Juanito - Hotel Tenerife</button>
-                    <button class="scenario-btn" data-scenario="bambu">🌴 Terraza Bambu - Tenerife</button>
+
+            <!-- PANTALLA 1: SELECCIÓN DE PAREJA (LÍDER Y FOLLOWER) -->
+            <div id="arcade-step-1" class="arcade-step active-step">
+                <div class="arcade-header">
+                    <span class="arcade-badge">PASO 1 / 3</span>
+                    <h3>SELECCIÓN DE PAREJA</h3>
+                </div>
+
+                <div class="vs-preview-panel">
+                    <div class="preview-dancer">
+                        <img id="preview-leader-img" src="images/Concursante/Lideres/Airam.jfif" alt="Airam" class="preview-avatar-img">
+                        <span class="preview-label">P1 / LÍDER</span>
+                        <span class="preview-name" id="preview-leader-name">Airam</span>
+                    </div>
+                    <div class="vs-badge" style="color: #ff0077; text-shadow: 0 0 15px rgba(255, 0, 119, 0.8);">PAREJA J&amp;J</div>
+                    <div class="preview-dancer follower-col-preview">
+                        <img id="preview-follower-img" src="images/Concursante/Followers/Bea.jfif" alt="Bea" class="preview-avatar-img">
+                        <span class="preview-label">P2 / FOLLOWER</span>
+                        <span class="preview-name" id="preview-follower-name">Bea</span>
+                    </div>
+                </div>
+
+                <div class="fighter-select-layout">
+                    <!-- Columna Líderes -->
+                    <div class="fighter-column">
+                        <h4>🕺 Elige Líder (P1)</h4>
+                        <div class="fighters-grid" id="leader-grid">
+                            <div class="fighter-card selected" data-leader="airam">
+                                <img src="images/Concursante/Lideres/Airam.jfif" alt="Airam" class="fighter-img">
+                                <span class="fighter-name">Airam</span>
+                                <span class="fighter-details">Líder Neón</span>
+                            </div>
+                            <div class="fighter-card" data-leader="jean">
+                                <img src="images/Concursante/Lideres/Jean.jfif" alt="Jean" class="fighter-img">
+                                <span class="fighter-name">Jean</span>
+                                <span class="fighter-details">Líder Fucsia</span>
+                            </div>
+                            <div class="fighter-card" data-leader="jony">
+                                <img src="images/Concursante/Lideres/Jony.jfif" alt="Jony" class="fighter-img">
+                                <span class="fighter-name">Jony</span>
+                                <span class="fighter-details">Líder Moderno</span>
+                            </div>
+                            <div class="fighter-card" data-leader="vitor">
+                                <img src="images/Concursante/Lideres/Vitor.jfif" alt="Vitor" class="fighter-img">
+                                <span class="fighter-name">Vitor</span>
+                                <span class="fighter-details">Líder Tropical</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Followers -->
+                    <div class="fighter-column follower-col">
+                        <h4>💃 Elige Follower (P2)</h4>
+                        <div class="fighters-grid" id="follower-grid">
+                            <div class="fighter-card selected" data-follower="bea">
+                                <img src="images/Concursante/Followers/Bea.jfif" alt="Bea" class="fighter-img">
+                                <span class="fighter-name">Bea</span>
+                                <span class="fighter-details">Follower Cian</span>
+                            </div>
+                            <div class="fighter-card" data-follower="nely">
+                                <img src="images/Concursante/Followers/Nely.jfif" alt="Nely" class="fighter-img">
+                                <span class="fighter-name">Nely</span>
+                                <span class="fighter-details">Follower Vibrante</span>
+                            </div>
+                            <div class="fighter-card" data-follower="noe">
+                                <img src="images/Concursante/Followers/Noe.jfif" alt="Noe" class="fighter-img">
+                                <span class="fighter-name">Noe</span>
+                                <span class="fighter-details">Follower Brillo</span>
+                            </div>
+                            <div class="fighter-card" data-follower="paula">
+                                <img src="images/Concursante/Followers/Paula.jfif" alt="Paula" class="fighter-img">
+                                <span class="fighter-name">Paula</span>
+                                <span class="fighter-details">Follower Elegante</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arcade-nav-buttons">
+                    <button id="step1-next-btn" class="btn-arcade-primary">SIGUIENTE: ELEGIR ESCENARIO ➔</button>
                 </div>
             </div>
-            <div class="character-select">
-                <h3>Selecciona tu Líder:</h3>
-                <div class="leader-options">
-                    <button class="leader-btn selected" data-leader="airam">👨 Airam</button>
-                    <button class="leader-btn" data-leader="jean">👨 Jean</button>
-                    <button class="leader-btn" data-leader="johnny">👨 Johnny</button>
-                    <button class="leader-btn" data-leader="vitor">👨 Vitor</button>
+
+            <!-- PANTALLA 2: SELECCIÓN DE ESCENARIO (STAGE SELECT) -->
+            <div id="arcade-step-2" class="arcade-step">
+                <div class="arcade-header">
+                    <span class="arcade-badge">PASO 2 / 3</span>
+                    <h3>SELECCIONA EL ESCENARIO</h3>
+                </div>
+
+                <div class="stage-grid">
+                    <div class="stage-card selected" data-scenario="juanito">
+                        <img src="images/Escenarios/Juanito+copas.jfif" alt="Juanito + Copas" class="stage-img">
+                        <div class="stage-title">Juanito + Copas</div>
+                        <div class="stage-desc">Sala nocturna debajo del restaurante Juanito en Tenerife</div>
+                    </div>
+                    <div class="stage-card" data-scenario="bambu">
+                        <img src="images/Escenarios/Bambu.jfif" alt="Terraza Bambú" class="stage-img">
+                        <div class="stage-title">Terraza Bambú</div>
+                        <div class="stage-desc">Tenerife - Aire libre, luces tropicales y ambiente festivo</div>
+                    </div>
+                </div>
+
+                <div class="arcade-nav-buttons">
+                    <button id="step2-back-btn" class="btn-arcade-secondary">⬅️ VOLVER</button>
+                    <button id="step2-next-btn" class="btn-arcade-primary">SIGUIENTE: ELEGIR CANCIÓN ➔</button>
                 </div>
             </div>
-            <div class="song-select">
-                <h3>🎵 Elige Canción (DJ Husky)</h3>
-                <div class="song-options">
-                    <button class="song-btn selected" data-song="BARCELONA.m4a">Barcelona</button>
-                    <button class="song-btn" data-song="LOW.m4a">Low</button>
-                    <button class="song-btn" data-song="QUISIERA.m4a">Quisiera</button>
-                    <button class="song-btn" data-song="UNIVERSO.m4a">Universo</button>
-                    <button class="song-btn" data-song="MONEDITAm4a.m4a">Monedita</button>
+
+            <!-- PANTALLA 3: SELECCIÓN DE CANCIÓN Y CONTROLES (TRACK SELECT) -->
+            <div id="arcade-step-3" class="arcade-step">
+                <div class="arcade-header">
+                    <span class="arcade-badge">PASO 3 / 3</span>
+                    <h3>JUKEBOX DE DJ HUSKY</h3>
+                </div>
+
+                <div class="jukebox-layout">
+                    <div class="song-list-container" id="song-grid">
+                        <button class="song-arcade-btn selected" data-song="BARCELONA.m4a">
+                            <span>🎵 Barcelona</span>
+                            <span style="color:#00ffff; font-size:0.85rem;">126 BPM</span>
+                        </button>
+                        <button class="song-arcade-btn" data-song="LOW.m4a">
+                            <span>🎵 Low</span>
+                            <span style="color:#00ffff; font-size:0.85rem;">122 BPM</span>
+                        </button>
+                        <button class="song-arcade-btn" data-song="QUISIERA.m4a">
+                            <span>🎵 Quisiera</span>
+                            <span style="color:#00ffff; font-size:0.85rem;">120 BPM</span>
+                        </button>
+                        <button class="song-arcade-btn" data-song="UNIVERSO.m4a">
+                            <span>🎵 Universo</span>
+                            <span style="color:#00ffff; font-size:0.85rem;">128 BPM</span>
+                        </button>
+                        <button class="song-arcade-btn" data-song="MONEDITAm4a.m4a">
+                            <span>🎵 Monedita</span>
+                            <span style="color:#00ffff; font-size:0.85rem;">124 BPM</span>
+                        </button>
+                    </div>
+
+                    <div class="summary-sidebar">
+                        <h4>📋 RESUMEN DE PARTIDA</h4>
+                        <div class="summary-row"><span>Pareja:</span><span id="sum-pair">Airam + Yaiza</span></div>
+                        <div class="summary-row"><span>Escenario:</span><span id="sum-scenario">Sala Juanito</span></div>
+                        <div class="summary-row"><span>Cabina:</span><span>DJ Leo</span></div>
+                        <div class="summary-row"><span>Productor:</span><span>DJ Husky</span></div>
+                        
+                        <h4 style="margin-top: 8px;">🎮 CONTROLES</h4>
+                        <div style="font-size:0.75rem; color:#bbb; line-height:1.2;">
+                            ⌨️ Teclado: <strong>1, 2, 3, 4</strong> o Flechas/WASD<br>
+                            📱 Móvil: Toca los 4 botones inferiores<br>
+                            ⚠️ Demasiados fallos = Descalificación
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arcade-nav-buttons">
+                    <button id="step3-back-btn" class="btn-arcade-secondary">⬅️ VOLVER</button>
+                    <button id="start-btn" class="btn-arcade-primary" onclick="iniciarJuego()">🚀 INICIAR CAMPEONATO</button>
                 </div>
             </div>
-            <div class="controls-info">
-                <h3>Controles de Baile:</h3>
-                <p>⌨️ <strong>Teclado:</strong> Pulsa <strong>1, 2, 3, 4</strong> o las <strong>Flechas</strong> (o WASD)</p>
-                <p>📱 <strong>Móvil:</strong> Toca los 4 botones: <strong>1</strong> (azul), <strong>2</strong> (rosa), <strong>3</strong> (amarillo), <strong>4</strong> (naranja)</p>
-                <p>💡 Acierta cuando la nota baje y pase justo por encima del botón de su carril</p>
-                <p>⚠️ Demasiados fallos = Descalificación</p>
-            </div>
-            <button id="start-btn" class="btn-start" onclick="iniciarJuego()">🚀 INICIAR CAMPEONATO</button>
         </div>
     </div>
+
     <div id="game-screen" class="screen">
         <div class="game-ui">
             <div class="top-bar">

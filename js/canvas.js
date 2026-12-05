@@ -8,6 +8,9 @@ let currentFollower = FOLLOWERS[0];
 let currentScenario = SCENARIOS[0];
 let lastComboForErrorCheck = 0;
 let errorReactionTimer = 0;
+// Cache loaded scenario images
+let scenarioImageCache = {};
+
 
 window.initCanvasElements = initCanvasElements;
 window.setupGameDisplay = setupGameDisplay;
@@ -21,6 +24,17 @@ function initCanvasElements() {
   elements.errorsDisplay = document.getElementById('errors-display');
   elements.dqFill = document.getElementById('dq-fill');
   elements.feedbackText = document.getElementById('feedback-text');
+
+  // Preload scenario images and DJ Leo image
+  SCENARIOS.forEach(sc => {
+    const img = new Image();
+    img.src = sc.image;
+    scenarioImageCache[sc.id] = img;
+  });
+
+  const djImg = new Image();
+  djImg.src = 'images/DJ/DJLeo.jfif';
+  scenarioImageCache['djLeo'] = djImg;
 
   canvas = document.getElementById('game-canvas');
   if (canvas) {
@@ -121,119 +135,117 @@ function renderUnifiedGame(state) {
 
   ctx.clearRect(0, 0, w, h);
 
-  const isJuanito = currentScenario.id === 'juanito';
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-  if (isJuanito) {
-    bgGrad.addColorStop(0, '#150a21');
-    bgGrad.addColorStop(0.5, '#0a0514');
-    bgGrad.addColorStop(1, '#05020a');
+  // 1. Dibujar imagen real del escenario elegido de fondo al 100% de opacidad (cover aspect ratio) sin capas opacas lavadas
+  const stageImg = scenarioImageCache[currentScenario.id];
+  if (stageImg && stageImg.complete && stageImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.globalAlpha = 1.0;
+    const imgAspect = stageImg.naturalWidth / stageImg.naturalHeight;
+    const canvasAspect = w / h;
+    let drawW = w, drawH = h, offsetX = 0, offsetY = 0;
+    if (canvasAspect > imgAspect) {
+      drawH = w / imgAspect;
+      offsetY = (h - drawH) / 2;
+    } else {
+      drawW = h * imgAspect;
+      offsetX = (w - drawW) / 2;
+    }
+    ctx.drawImage(stageImg, offsetX, offsetY, drawW, drawH);
+    ctx.restore();
   } else {
-    bgGrad.addColorStop(0, '#041a1a');
-    bgGrad.addColorStop(0.5, '#020d14');
-    bgGrad.addColorStop(1, '#02040a');
-  }
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  ctx.strokeStyle = isJuanito ? 'rgba(255, 0, 119, 0.15)' : 'rgba(0, 255, 255, 0.15)';
-  ctx.lineWidth = 1;
-  const gridSize = 40;
-  for (let x = 0; x < w; x += gridSize) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h * 0.65); ctx.stroke();
-  }
-  for (let y = 0; y < h * 0.65; y += gridSize) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    const isJuanito = currentScenario.id === 'juanito';
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+    if (isJuanito) {
+      bgGrad.addColorStop(0, '#150a21');
+      bgGrad.addColorStop(0.5, '#0a0514');
+      bgGrad.addColorStop(1, '#05020a');
+    } else {
+      bgGrad.addColorStop(0, '#041a1a');
+      bgGrad.addColorStop(0.5, '#020d14');
+      bgGrad.addColorStop(1, '#02040a');
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
   }
 
-  // 1. DJ Booth arriba (y: 18%)
-  const djY = h * 0.18;
-  const djX = w / 2;
-  const boothGlow = ctx.createRadialGradient(djX, djY, 5, djX, djY, 140);
-  boothGlow.addColorStop(0, 'rgba(255, 230, 0, 0.4)');
-  boothGlow.addColorStop(0.5, 'rgba(255, 0, 119, 0.2)');
-  boothGlow.addColorStop(1, 'transparent');
-  ctx.fillStyle = boothGlow;
-  ctx.fillRect(djX - 160, djY - 70, 320, 130);
-
-  // Cabina neón con relieve arcade
-  ctx.save();
-  ctx.shadowColor = '#ffe600';
-  ctx.shadowBlur = 15;
-  ctx.fillStyle = 'rgba(15, 15, 25, 0.95)';
-  ctx.strokeStyle = '#ffe600';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.roundRect(djX - 120, djY - 24, 240, 52, 12);
-  ctx.fill(); ctx.stroke();
-  ctx.restore();
-
-  // Platos de DJ (Vinilos giratorios estilizados)
-  const vinylAngle = Date.now() / 200;
-  ctx.save();
-  ctx.translate(djX - 60, djY + 2);
-  ctx.rotate(vinylAngle);
-  ctx.fillStyle = '#111';
-  ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#00ffff'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#ff0077';
-  ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.translate(djX + 60, djY + 2);
-  ctx.rotate(-vinylAngle);
-  ctx.fillStyle = '#111';
-  ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#00ffff'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#ff0077';
-  ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-
-  // DJ Leo detallado en la cabina
-  ctx.save();
-  // Cabeza DJ Leo
-  ctx.fillStyle = '#f5d6c6';
-  ctx.beginPath(); ctx.arc(djX, djY - 48, 12, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#ff6600'; ctx.lineWidth = 2; ctx.stroke();
-  // Pelo DJ Leo
-  ctx.fillStyle = '#331100';
-  ctx.beginPath(); ctx.arc(djX, djY - 54, 11, Math.PI, Math.PI * 2); ctx.fill();
-  // Auriculares de DJ sobre el cuello/cabeza
-  ctx.strokeStyle = '#ffe600'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(djX, djY - 50, 14, Math.PI * 0.1, Math.PI * 0.9, true); ctx.stroke();
-  ctx.fillStyle = '#00ffff';
-  ctx.fillRect(djX - 16, djY - 54, 5, 10);
-  ctx.fillRect(djX + 11, djY - 54, 5, 10);
-  // Gafas estilo club
-  ctx.fillStyle = '#111';
-  ctx.fillRect(djX - 8, djY - 51, 16, 5);
-  // Rostro sonriente de DJ Leo
-  ctx.strokeStyle = '#331100'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(djX, djY - 44, 4, 0, Math.PI); ctx.stroke();
-  // Manos sobre los vinilos
-  ctx.fillStyle = '#f5d6c6';
-  ctx.beginPath();
-  ctx.arc(djX - 60, djY - 8, 6, 0, Math.PI * 2);
-  ctx.arc(djX + 60, djY - 8, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 13px Segoe UI, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.shadowColor = '#ffe600'; ctx.shadowBlur = 8;
-  ctx.fillText('🎧 DJ LEO (Cabina)', djX, djY - 66);
+  // 2. DJ Leo integrado dentro de la cabina real del escenario en segundo plano (z-order correcto)
+  const isJuanito = currentScenario.id === 'juanito';
+  // Posición de la cabina según el escenario:
+  // - "Juanito + Copas": cabina iluminada derecha-central (aprox x: 72% ancho, y: 38% alto)
+  // - "Terraza Bambú": cabina o escenario elevado central al fondo (aprox x: 50% ancho, y: 32% alto)
+  const djBoothX = isJuanito ? w * 0.72 : w * 0.50;
+  const djBoothY = isJuanito ? h * 0.38 : h * 0.32;
 
   const time = Date.now() / 180;
-  ctx.fillStyle = '#00ffcc';
-  for (let i = -4; i <= 4; i++) {
-    const barH = 6 + Math.sin(time + i * 0.7) * 12;
-    ctx.fillRect(djX + i * 13 - 3, djY + 22 - barH, 6, barH);
+  const djBounce = Math.sin(time * 1.5) * 2;
+  const djSway = Math.sin(time * 0.8) * 1.5;
+
+  ctx.save();
+  ctx.translate(djBoothX + djSway, djBoothY + djBounce);
+
+  // Dibujar la foto real de DJ Leo (de cintura/pecho para arriba) dentro de la cabina
+  const djImg = scenarioImageCache['djLeo'];
+  const portraitW = isJuanito ? 80 : 90;
+  const portraitH = isJuanito ? 80 : 90;
+
+  ctx.save();
+  // Efecto de iluminación rítmica de DJ en la cabina
+  const flashAlpha = 0.2 + Math.abs(Math.sin(time * 2)) * 0.25;
+  ctx.shadowColor = '#00ffff';
+  ctx.shadowBlur = 12;
+
+  // Clip circular o con forma de busto para su retrato real
+  ctx.beginPath();
+  ctx.arc(0, -10, portraitW / 2, 0, Math.PI * 2);
+  ctx.clip();
+
+  if (djImg && djImg.complete && djImg.naturalWidth > 0) {
+    ctx.drawImage(djImg, -portraitW / 2, -10 - portraitH / 2, portraitW, portraitH);
+  } else {
+    ctx.fillStyle = '#1a1a2e';
+    ctx.fillRect(-portraitW / 2, -10 - portraitH / 2, portraitW, portraitH);
+    ctx.fillStyle = '#00ffcc';
+    ctx.font = 'bold 12px Segoe UI, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('DJ LEO', 0, -10);
+  }
+  ctx.restore();
+
+  // Borde brillante de neón alrededor del retrato
+  ctx.strokeStyle = '#00ffcc';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(0, -10, portraitW / 2, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Mostrador / Mesa de mezclas física de la cabina que tapa la parte inferior de su imagen
+  ctx.fillStyle = 'rgba(10, 10, 25, 0.9)';
+  ctx.strokeStyle = '#ff0077';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(-portraitW * 0.75, 12, portraitW * 1.5, 30, 8);
+  ctx.fill(); ctx.stroke();
+
+  // Luces de la mesa de mezclas al ritmo de la bachata
+  for (let i = -2; i <= 2; i++) {
+    const barH = 3 + Math.abs(Math.sin(time * 3 + i * 0.8)) * 12;
+    ctx.fillStyle = i % 2 === 0 ? '#00ffff' : '#ff0077';
+    ctx.fillRect(i * 12 - 3, 27 - barH, 6, barH);
   }
 
+  // Pequeña etiqueta discreta estilo neón "DJ LEO" cerca de su cabina
+  ctx.fillStyle = '#ffe600';
+  ctx.shadowColor = '#ffe600';
+  ctx.shadowBlur = 10;
+  ctx.font = 'bold 11px Segoe UI, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('🎧 DJ LEO', 0, -portraitW / 2 - 14);
 
-  // 2. Dancers & Couple Choreography (y: 45%)
-  const dancersY = h * 0.45;
+  ctx.restore();
+
+
+  // 3. Dancers & Couple Choreography (Piso de pista real: y: ~63% - 65%, con escala aumentada y sombra elíptica)
+  const dancersY = h * 0.635;
   const combo = state.combo || 0;
   const nowMs = Date.now();
   const isErrorReacting = (nowMs - errorReactionTimer) < 800;
@@ -247,13 +259,13 @@ function renderUnifiedGame(state) {
   if (isErrorReacting) choreoMode = 'error';
 
   const beatCycle = nowMs / 140;
-  let leaderX = w / 2 - 42;
-  let followerX = w / 2 + 42;
+  let leaderX = w / 2 - 48;
+  let followerX = w / 2 + 48;
   let leaderY = dancersY;
   let followerY = dancersY;
   let leaderLean = 0;
   let followerLean = 0;
-  let hipSway = Math.sin(beatCycle) * 12;
+  let hipSway = Math.sin(beatCycle) * 14;
   let bodyRollPhase = Math.sin(nowMs / 100);
   let turnAngle = 0;
   let armRaise = false;
@@ -261,16 +273,16 @@ function renderUnifiedGame(state) {
   let skirtFlare = 0;
 
   if (choreoMode === 'basic') {
-    leaderX += Math.sin(beatCycle) * 8;
-    followerX -= Math.sin(beatCycle) * 8;
-    hipSway = Math.sin(beatCycle * 2) * 14;
+    leaderX += Math.sin(beatCycle) * 9;
+    followerX -= Math.sin(beatCycle) * 9;
+    hipSway = Math.sin(beatCycle * 2) * 16;
   } else if (choreoMode === 'turn') {
     turnAngle = (nowMs / 250) % (Math.PI * 2);
     armRaise = true;
-    skirtFlare = Math.sin(nowMs / 80) * 18;
+    skirtFlare = Math.sin(nowMs / 80) * 20;
   } else if (choreoMode === 'sensual') {
     bodyRollPhase = Math.sin(nowMs / 120);
-    hipSway = bodyRollPhase * 16;
+    hipSway = bodyRollPhase * 18;
     leaderLean = bodyRollPhase * 0.15;
     followerLean = bodyRollPhase * 0.25;
   } else if (choreoMode === 'dip') {
@@ -287,31 +299,50 @@ function renderUnifiedGame(state) {
     followerX += (Math.random() - 0.5) * 6;
   }
 
+  // Sombra elíptica oscura suave bajo los pies para anclarlos visualmente al suelo de madera de la pista
   ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+  ctx.shadowBlur = 15;
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+  ctx.beginPath();
+  ctx.ellipse(w / 2, dancersY + 74, 115 + (dipFactor * 30), 26, 0, 0, Math.PI * 2);
+  ctx.fill();
+
   ctx.shadowColor = '#00ffff'; ctx.shadowBlur = 20;
   ctx.fillStyle = 'rgba(0, 255, 255, 0.22)';
   ctx.beginPath();
-  ctx.ellipse(w / 2, dancersY + 68, 95 + (dipFactor * 25), 22, 0, 0, Math.PI * 2);
+  ctx.ellipse(w / 2, dancersY + 72, 105 + (dipFactor * 25), 20, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
+  ctx.save();
+  ctx.scale(1.12, 1.12);
+  // Ajustar coordenadas relativas al centro escalado
+  const scaledW = w / 1.12;
+  const scaledH = h / 1.12;
+  const adjLeaderX = leaderX / 1.12 + (w - scaledW) / 2;
+  const adjFollowerX = followerX / 1.12 + (w - scaledW) / 2;
+  const adjDancersY = dancersY / 1.12;
+
   drawStylizedCouple(ctx, {
-    leaderX, leaderY, followerX, followerY,
+    leaderX: adjLeaderX, leaderY: adjDancersY + (leaderY - dancersY),
+    followerX: adjFollowerX, followerY: adjDancersY + (followerY - dancersY),
     leaderColor: currentLeader.c, followerColor: currentFollower.c,
     leaderEmoji: currentLeader.emoji, followerEmoji: currentFollower.emoji,
     leaderName: currentLeader.name, followerName: currentFollower.name,
     hipSway, bodyRollPhase, turnAngle, armRaise, dipFactor, skirtFlare, leaderLean, followerLean, choreoMode, isErrorReacting, nowMs
   });
+  ctx.restore();
 
   // 3. Lanes & Notes
   const laneWidth = w / 4;
   for (let i = 0; i < 4; i++) {
     const lx = i * laneWidth + laneWidth / 2;
-    const laneGrad = ctx.createLinearGradient(lx, h * 0.58, lx, h - 45);
+    const laneGrad = ctx.createLinearGradient(lx, h * 0.70, lx, h - 45);
     laneGrad.addColorStop(0, 'rgba(255,255,255,0.02)');
     laneGrad.addColorStop(1, i === 0 ? 'rgba(0,229,255,0.3)' : i === 1 ? 'rgba(255,0,119,0.3)' : i === 2 ? 'rgba(255,230,0,0.3)' : 'rgba(255,102,0,0.3)');
     ctx.strokeStyle = laneGrad; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(lx, h * 0.58); ctx.lineTo(lx, h - 45); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx, h * 0.70); ctx.lineTo(lx, h - 45); ctx.stroke();
   }
 
   const hitLineY = h - 45;
@@ -330,7 +361,7 @@ function renderUnifiedGame(state) {
       if (n.miss) continue;
       const beatTime = n.targetAudioTime;
       const progress = 1 - ((beatTime - curAudioTime) / CONFIG.NOTE_SPEED);
-      const startY = h * 0.58;
+      const startY = h * 0.70;
       const currentY = startY + (hitLineY - startY) * progress;
       const nx = laneCenters[n.lane];
 

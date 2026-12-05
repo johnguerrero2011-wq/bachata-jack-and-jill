@@ -27,6 +27,14 @@ function initRhythm(stateRef) {
   lastBeatSpawnedIndex = -1;
   beatTimestamps = [];
   audioAnalysisLoaded = false;
+
+  // Generar inmediatamente los beats por matemáticas/BPM para que las notas aparezcan sin demora
+  const bpm = (gameState && gameState.selectedSongFilename && SONG_BPM[gameState.selectedSongFilename]) || 126;
+  const interval = 60 / bpm;
+  for (let t = 60.0; t <= 130.0; t += interval) {
+    beatTimestamps.push(Number(t.toFixed(3)));
+  }
+  audioAnalysisLoaded = true;
 }
 
 async function analyzeTrackBeats(audioSrc) {

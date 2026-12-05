@@ -176,7 +176,9 @@ function startGame() {
   mainState.leader = getSelectedLeader() || 'airam';
   const selectedSong = typeof getSelectedSong === 'function' ? getSelectedSong() : 'BARCELONA.m4a';
   mainState.selectedSongFilename = selectedSong;
-  mainState.follower = FOLLOWERS[Math.floor(Math.random() * FOLLOWERS.length)];
+  
+  // Usar el Follower seleccionado en el menú arcade (ui.js) en lugar de aleatorio
+  mainState.follower = (typeof getSelectedFollower === 'function') ? getSelectedFollower() : FOLLOWERS[0];
 
   playSong(selectedSong);
 
@@ -193,7 +195,6 @@ function startGame() {
 
   initRhythm(mainState);
 
-  // Eliminado setInterval: la sincronización es 100% automática por audio.currentTime + BPM
   if (mainState.spawnInterval) {
     clearInterval(mainState.spawnInterval);
     mainState.spawnInterval = null;
@@ -201,14 +202,22 @@ function startGame() {
 
   setupGameDisplay(mainState.leader, mainState.follower, mainState.scenario);
   
-  // Asegurar que al iniciar partida se asigne el ancho/alto real al <canvas>
+  // Cambiar a pantalla de juego primero para que el DOM se muestre y el canvas tenga dimensiones reales
+  mainState.screen = 'game';
+  showScreen('game');
+
+  // Asegurar dimensiones del canvas tras mostrar la pantalla de juego
   const canvasElem = document.getElementById('game-canvas');
   if (canvasElem) {
-    canvasElem.width = canvasElem.offsetWidth || 650;
-    canvasElem.height = canvasElem.offsetHeight || 500;
+    const rect = canvasElem.getBoundingClientRect();
+    canvasElem.width = rect.width || canvasElem.offsetWidth || 650;
+    canvasElem.height = rect.height || canvasElem.offsetHeight || 450;
+  }
+  if (typeof resizeCanvas === 'function') {
+    resizeCanvas();
   }
 
-  // Llamar al dibujado de js/canvas.js (renderUnifiedGame)
+  // Llamar al dibujado inicial
   renderUnifiedGame(mainState);
 
   const fb = document.getElementById('feedback-text');
@@ -217,8 +226,7 @@ function startGame() {
     fb.style.color = '#00ffff';
     fb.style.textShadow = '0 0 10px #00ffff';
   }
-  mainState.screen = 'game';
-  showScreen('game');
+  
   gameLoop();
 }
 
